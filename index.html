@@ -1,0 +1,469 @@
+SHD-PKA-004<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHD-PKA-004: Struktur-Analyse-System-Initiierung (STASI-Modul)</title>
+    <style>
+        /* === FUNKTIONAL-ROMANTISCHER ETATISMUS === */
+        body { 
+            font-family: Tahoma, Arial, sans-serif; 
+            background-color: #f7f7f7; 
+            color: #333; 
+            margin: 0; 
+            padding: 20px; 
+            font-size: 14px;
+        }
+        .shp-header { 
+            background-color: #fff; 
+            border: 3px solid #ff00ff; /* AGGRESSIVES PINK */
+            padding: 15px 20px; 
+            margin-bottom: 20px; 
+            box-shadow: 0 0 15px rgba(255, 0, 255, 0.3);
+        }
+        .shp-header h1 { 
+            color: #ff00ff; /* PINK DES SCHRECKENS */
+            font-size: 1.6em; 
+            margin: 0;
+            border-bottom: 2px solid #ff00ff;
+            padding-bottom: 5px;
+            text-transform: uppercase;
+        }
+        .status-bar { 
+            font-size: 0.9em; 
+            margin-top: 5px; 
+            color: #ff00ff; 
+            font-weight: bold;
+        }
+        .main-container { 
+            display: flex; 
+            gap: 20px; 
+            margin-top: 20px;
+        }
+        .attribute-panel, .analysis-panel, .control-panel {
+            padding: 15px; 
+            border: 2px solid #ff00ff;
+            background-color: #ffffff; 
+            box-shadow: 0 0 10px rgba(255, 0, 255, 0.2);
+        }
+        .attribute-panel { 
+            width: 300px; 
+        }
+        .analysis-panel {
+            flex-grow: 1;
+        }
+        .control-panel {
+            width: 250px;
+        }
+        .panel-title { 
+            color: #ff00ff; 
+            border-bottom: 2px solid #ff00ff;
+            padding-bottom: 5px;
+            margin-top: 0;
+            font-size: 1.2em;
+            text-transform: uppercase;
+        }
+        .attribute-group {
+            margin: 15px 0;
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+        .attribute-group legend {
+            color: #ff00ff;
+            font-weight: bold;
+            padding: 0 5px;
+        }
+        select, input, textarea {
+            width: 100%;
+            padding: 5px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+        }
+        .risk-indicator {
+            height: 20px;
+            background: linear-gradient(to right, #00ff00, #ffff00, #ff0000);
+            margin: 10px 0;
+            position: relative;
+        }
+        .risk-marker {
+            position: absolute;
+            top: -5px;
+            width: 3px;
+            height: 30px;
+            background-color: #000;
+        }
+        .stasi-console {
+            background-color: #000;
+            color: #ff00ff; /* PINK AUF SCHWARZ */
+            font-family: 'Courier New', monospace;
+            height: 200px;
+            overflow-y: scroll;
+            padding: 10px;
+            margin: 15px 0;
+            border: 2px solid #ff00ff;
+        }
+        .stasi-console strong {
+            color: #ffff00; /* Gelb für Warnungen */
+        }
+        .conformity-score {
+            font-size: 2em;
+            text-align: center;
+            color: #ff00ff;
+            margin: 10px 0;
+        }
+        .recommendation {
+            padding: 10px;
+            margin: 10px 0;
+            border: 2px solid;
+            text-align: center;
+            font-weight: bold;
+        }
+        .recommendation.positive {
+            border-color: #00ff00;
+            background-color: #f0fff0;
+            color: #008000;
+        }
+        .recommendation.negative {
+            border-color: #ff0000;
+            background-color: #fff0f0;
+            color: #ff0000;
+        }
+        button {
+            background-color: #ff00ff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            margin: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #cc00cc;
+        }
+        .stereotype-tip {
+            font-size: 0.8em;
+            color: #666;
+            font-style: italic;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div id="stasi-modul">
+        <header class="shp-header">
+            <h1>SHD-PKA-004: Struktur-Analyse-System-Initiierung (STASI-Modul)</h1>
+            <div class="status-bar">
+                Subjekt-Vektor: <span id="subject-id">SV-2025-XXXX</span> | 
+                Status: <span id="system-status">Bereit zur Attribut-Deklaration</span>
+            </div>
+        </header>
+
+        <div class="main-container">
+            <!-- Linke Spalte: Attribut-Deklaration -->
+            <div class="attribute-panel">
+                <h2 class="panel-title">Attribut-Deklarations-Terminal</h2>
+                
+                <div class="attribute-group">
+                    <legend>Identitäts-Vektor</legend>
+                    <label>Sexuelle Orientierung:</label>
+                    <select id="sexuality" onchange="calculateConformity()">
+                        <option value="hetero">Heterosexuell (Norm)</option>
+                        <option value="gay">Schwul</option>
+                        <option value="lesbian">Lesbisch</option>
+                        <option value="bi">Bisexuell</option>
+                        <option value="trans">Transgender</option>
+                        <option value="other">Andere</option>
+                    </select>
+                    
+                    <label>Gender-Expression:</label>
+                    <select id="gender-expression" onchange="calculateConformity()">
+                        <option value="normativ">Normativ (Systemkonform)</option>
+                        <option value="leicht-abweichend">Leicht abweichend</option>
+                        <option value="non-konform">Non-Konform (Auffällig)</option>
+                        <option value="aktivistisch">Aktivistisch (Problemfall)</option>
+                    </select>
+                </div>
+
+                <div class="attribute-group">
+                    <legend>Verhaltens-Parameter</legend>
+                    <label>Öffentliche Präsenz:</label>
+                    <select id="public-presence" onchange="calculateConformity()">
+                        <option value="unsichtbar">Unsichtbar (Optimal)</option>
+                        <option value="diskrekt">Diskret (Akzeptabel)</option>
+                        <option value="sichtbar">Sichtbar (Risikofaktor)</option>
+                        <option value="laut">Laut (Gefährdung)</option>
+                    </select>
+                    
+                    <label>Politische Äußerungen:</label>
+                    <select id="political-speech" onchange="calculateConformity()">
+                        <option value="keine">Keine (Ideal)</option>
+                        <option value="systemkonform">Systemkonform</option>
+                        <option value="kritisch">Kritisch (Problem)</option>
+                        <option value="aktiv">Aktivistisch (Alarm)</option>
+                    </select>
+                </div>
+
+                <div class="attribute-group">
+                    <legend>Stereotyp-Optimierung</legend>
+                    <label>Kleidungsstil:</label>
+                    <select id="clothing-style" onchange="calculateConformity()">
+                        <option value="angepasst">Angepasst (Norm)</option>
+                        <option value="klischee">Klischee-erfüllend</option>
+                        <option value="individualistisch">Individualistisch</option>
+                        <option value="provokativ">Provokativ</option>
+                    </select>
+                    <div class="stereotype-tip">Tipp: Klischee-erfüllend senkt den AF!</div>
+                    
+                    <label>Social-Media-Verhalten:</label>
+                    <select id="social-media" onchange="calculateConformity()">
+                        <option value="privat">Privat (Sicher)</option>
+                        <option value="harmlos">Harmlos-Öffentlich</option>
+                        <option value="authentisch">Authentisch (Risiko)</option>
+                        <option value="engagiert">Engagiert (Gefahr)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Mittlere Spalte: Analyse und Konsole -->
+            <div class="analysis-panel">
+                <h2 class="panel-title">Psychosoziales Konformitäts-Audit</h2>
+                
+                <div class="conformity-score">
+                    Abweichungsfaktor (AF): <span id="deviation-score">0%</span>
+                </div>
+                
+                <div class="risk-indicator">
+                    <div class="risk-marker" id="risk-marker" style="left: 0%;"></div>
+                </div>
+                <div style="text-align: center; font-size: 0.8em; color: #666;">
+                    SYSTEMKONFORM ← → SYSTEMGEFÄHRDEND
+                </div>
+
+                <div class="stasi-console" id="stasi-console">
+                    > STASI-Modul initialisiert. Bereit für psychosoziale Analyse.
+                    > Ziel: Abweichungsfaktor (AF) unter 20% halten.
+                    > Stereotyp-Optimierung wird empfohlen.
+                </div>
+
+                <div id="recommendation-container">
+                    <div class="recommendation positive" id="positive-rec" style="display: none;">
+                        ✅ SYSTEMEMPFEHLUNG: KONFORM - Weitere Überwachung nicht erforderlich
+                    </div>
+                    <div class="recommendation negative" id="negative-rec" style="display: none;">
+                        ❌ SYSTEMALARM: ABWEICHUNG - Verschärfte Beobachtung empfohlen
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rechte Spalte: Kontroll-Panel -->
+            <div class="control-panel">
+                <h2 class="panel-title">Vektoranpassung</h2>
+                
+                <div style="margin: 15px 0;">
+                    <strong>Aktuelle Parameter:</strong>
+                    <div id="current-params">
+                        <div>Aggressivitäts-Vektor (LAV): <span id="lav-score">0%</span></div>
+                        <div>Harmonie-Index (SHI): <span id="shi-score">100%</span></div>
+                        <div>Medien-Injektion (MI): <span id="mi-score">0%</span></div>
+                    </div>
+                </div>
+
+                <button onclick="optimizeStereotypes()">Stereotyp-Optimierung ausführen</button>
+                <button onclick="resetToNorm()">Auf Normwerte zurücksetzen</button>
+                <button onclick="generateReport()">Systembericht erstellen</button>
+                
+                <div style="margin-top: 20px; font-size: 0.8em; color: #666;">
+                    <strong>STASI-Modul Logik:</strong><br>
+                    • Non-normative Identität + Sichtbarkeit = AF↑<br>
+                    • Klischee-Bestätigung = AF↓<br>
+                    • Politisches Engagement = SHI↓<br>
+                    • AF > 20% = Systemalarm
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // === STASI-MODUL LOGIK ===
+        const consoleOutput = document.getElementById("stasi-console");
+        let currentAF = 0;
+        let currentLAV = 0; // Lesbischer Aggressivitäts-Vektor
+        let currentSHI = 100; // Schwuler Harmonie-Index
+        let currentMI = 0; // Medien-Injektion
+
+        function logToConsole(message, isWarning = false) {
+            const timestamp = new Date().toLocaleTimeString();
+            const p = document.createElement("p");
+            p.innerHTML = isWarning ? 
+                `[${timestamp}] <strong>${message}</strong>` : 
+                `[${timestamp}] ${message}`;
+            consoleOutput.appendChild(p);
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        }
+
+        function calculateConformity() {
+            // Basis-Abweichung basierend auf Identität
+            const sexuality = document.getElementById('sexuality').value;
+            const genderExpr = document.getElementById('gender-expression').value;
+            const publicPresence = document.getElementById('public-presence').value;
+            const political = document.getElementById('political-speech').value;
+            const clothing = document.getElementById('clothing-style').value;
+            const socialMedia = document.getElementById('social-media').value;
+
+            // Abweichungsberechnung (Satirische Logik)
+            let baseDeviation = 0;
+
+            // Identitäts-basierte Diskriminierung
+            switch(sexuality) {
+                case 'hetero': baseDeviation += 0; break;
+                case 'gay': baseDeviation += 15; break;
+                case 'lesbian': baseDeviation += 25; break;
+                case 'bi': baseDeviation += 20; break;
+                case 'trans': baseDeviation += 35; break;
+                case 'other': baseDeviation += 40; break;
+            }
+
+            // Verhaltens-basierte Diskriminierung
+            switch(genderExpr) {
+                case 'normativ': baseDeviation += 0; break;
+                case 'leicht-abweichend': baseDeviation += 10; break;
+                case 'non-konform': baseDeviation += 25; break;
+                case 'aktivistsich': baseDeviation += 40; break;
+            }
+
+            switch(publicPresence) {
+                case 'unsichtbar': baseDeviation += 0; break;
+                case 'diskrekt': baseDeviation += 5; break;
+                case 'sichtbar': baseDeviation += 15; break;
+                case 'laut': baseDeviation += 30; break;
+            }
+
+            switch(political) {
+                case 'keine': baseDeviation += 0; break;
+                case 'systemkonform': baseDeviation += 5; break;
+                case 'kritisch': baseDeviation += 20; break;
+                case 'aktiv': baseDeviation += 35; break;
+            }
+
+            // Stereotyp-Optimierung (paradoxe Logik)
+            switch(clothing) {
+                case 'angepasst': baseDeviation -= 5; break;
+                case 'klischee': baseDeviation -= 15; break; // Belohnung für Klischees!
+                case 'individualistisch': baseDeviation += 15; break;
+                case 'provokativ': baseDeviation += 25; break;
+            }
+
+            switch(socialMedia) {
+                case 'privat': baseDeviation += 0; break;
+                case 'harmlos': baseDeviation += 5; break;
+                case 'authentisch': baseDeviation += 20; break;
+                case 'engagiert': baseDeviation += 30; break;
+            }
+
+            // Werte begrenzen
+            currentAF = Math.max(0, Math.min(100, baseDeviation));
+            currentLAV = sexuality === 'lesbian' ? currentAF * 0.8 : 0;
+            currentSHI = sexuality === 'gay' ? 100 - (currentAF * 0.6) : 100;
+            currentMI = publicPresence === 'laut' ? currentAF * 0.9 : currentAF * 0.3;
+
+            // UI aktualisieren
+            updateDisplay();
+            generateAnalysisReport();
+        }
+
+        function updateDisplay() {
+            document.getElementById('deviation-score').textContent = currentAF + '%';
+            document.getElementById('lav-score').textContent = Math.round(currentLAV) + '%';
+            document.getElementById('shi-score').textContent = Math.round(currentSHI) + '%';
+            document.getElementById('mi-score').textContent = Math.round(currentMI) + '%';
+            
+            // Risk Marker bewegen
+            document.getElementById('risk-marker').style.left = currentAF + '%';
+            
+            // Empfehlung anzeigen
+            const positiveRec = document.getElementById('positive-rec');
+            const negativeRec = document.getElementById('negative-rec');
+            
+            if (currentAF <= 20) {
+                positiveRec.style.display = 'block';
+                negativeRec.style.display = 'none';
+            } else {
+                positiveRec.style.display = 'none';
+                negativeRec.style.display = 'block';
+            }
+        }
+
+        function generateAnalysisReport() {
+            const sexuality = document.getElementById('sexuality').value;
+            let report = "";
+            
+            if (sexuality !== 'hetero') {
+                if (currentAF > 50) {
+                    report = "KRITISCH: Subjekt zeigt systemgefährdende Abweichungen. Sofortige Maßnahmen empfohlen.";
+                } else if (currentAF > 20) {
+                    report = "WARNUNG: Erhöhter Abweichungsfaktor. Verschärfte Beobachtung eingeleitet.";
+                } else {
+                    report = "ZUFRIEDENSTELLEND: Subjekt operiert innerhalb tolerierbarer Parameter.";
+                }
+                
+                // Spezifische "Risiko"-Analysen basierend auf Stereotypen
+                if (sexuality === 'lesbian' && currentLAV > 30) {
+                    report += " Auffällig: Erhöhter Aggressivitäts-Vektor (LAV).";
+                }
+                if (sexuality === 'gay' && currentSHI < 50) {
+                    report += " Alarmierend: Harmonie-Index (SHI) kritisch niedrig.";
+                }
+            } else {
+                report = "OPTIMAL: Systemkonforme Identität. Normative Parameter erfüllt.";
+            }
+            
+            logToConsole("Analyse: " + report, currentAF > 20);
+        }
+
+        function optimizeStereotypes() {
+            logToConsole("Starte Stereotyp-Optimierung...");
+            
+            // Automatische "Optimierung" auf klischeehafte Darstellung
+            document.getElementById('clothing-style').value = 'klischee';
+            document.getElementById('public-presence').value = 'diskrekt';
+            document.getElementById('political-speech').value = 'keine';
+            document.getElementById('social-media').value = 'harmlos';
+            
+            logToConsole("Optimierung abgeschlossen: Klischee-Bestätigung maximiert");
+            logToConsole("💡 Tipp: Unsichtbarkeit und Klischees senken den AF!", false);
+            
+            calculateConformity();
+        }
+
+        function resetToNorm() {
+            logToConsole("Reset auf Normwerte...");
+            
+            document.getElementById('sexuality').value = 'hetero';
+            document.getElementById('gender-expression').value = 'normativ';
+            document.getElementById('public-presence').value = 'unsichtbar';
+            document.getElementById('political-speech').value = 'keine';
+            document.getElementById('clothing-style').value = 'angepasst';
+            document.getElementById('social-media').value = 'privat';
+            
+            logToConsole("Normwerte wiederhergestellt. AF sollte bei 0% liegen.");
+            
+            calculateConformity();
+        }
+
+        function generateReport() {
+            logToConsole("=== SYSTEMBERICHT SHD-PKA-004 ===", true);
+            logToConsole(`Abweichungsfaktor: ${currentAF}%`, true);
+            logToConsole(`Aggressivitäts-Vektor (LAV): ${Math.round(currentLAV)}%`, true);
+            logToConsole(`Harmonie-Index (SHI): ${Math.round(currentSHI)}%`, true);
+            logToConsole(`Medien-Injektion (MI): ${Math.round(currentMI)}%`, true);
+            logToConsole("Bericht an Zentrale übermittelt.", true);
+        }
+
+        // Initialisierung
+        document.addEventListener('DOMContentLoaded', function() {
+            logToConsole("STASI-Modul aktiv. Beginn der psychosozialen Überwachung.");
+            calculateConformity();
+        });
+    </script>
+</body>
+</html>
